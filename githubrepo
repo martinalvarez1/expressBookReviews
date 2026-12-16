@@ -1,9 +1,2 @@
-$ curl -s https://api.github.com/repos/martinalvarez1/expressBookReviews | grep -E '"(full_name|fork)"|"parent"'
-  "full_name": "martinalvarez1/expressBookReviews",
-  "fork": true,
-  "parent": {
-    "full_name": "ibm-developer-skills-network/expressBookReviews",
-    "fork": false,
-    "full_name": "ibm-developer-skills-network/expressBookReviews",
-    "fork": false,
-
+$ curl -s https://api.github.com/repos/martinalvarez1/expressBookReviews | node -pe "JSON.parse(require('fs').readFileSync(0)).parent.full_name"
+ibm-developer-skills-network/expressBookReviews
